@@ -1,0 +1,27 @@
+CARPETA VIDEOS — ANOTHE.RD
+══════════════════════════
+
+Coloca aquí los videos del proyecto.
+
+ARCHIVO PRINCIPAL:
+  videos/
+  └── hero-reel.mp4     ← Video de fondo del Hero (loop, muted)
+
+ESPECIFICACIONES RECOMENDADAS:
+  Formato:     MP4 (H.264 + AAC) o WebM (VP9)
+  Resolución:  1280×720 (HD) o 1920×1080 (Full HD)
+  Duración:    15 a 30 segundos en loop
+  Tamaño max:  8 MB (para carga rápida en móvil)
+  FPS:         24 o 30 fps
+
+PARA COMPRIMIR CON FFMPEG (sin perder calidad):
+  ffmpeg -i reel-original.mp4 -vcodec libx264 -crf 23 -preset medium -an videos/hero-reel.mp4
+
+  -crf 23  → calidad (0=máxima, 51=mínima; 18-28 es rango normal)
+  -an      → sin audio (el video es muted de todas formas)
+
+NOTAS:
+  - El video se reproduce automáticamente sin audio (autoplay muted loop).
+  - Si el navegador no puede cargar el video local, el sitio usa el fallback
+    de Pexels configurado en el HTML.
+  - En móvil el autoplay con muted=true funciona en todos los navegadores modernos.

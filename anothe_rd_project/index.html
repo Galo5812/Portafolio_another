@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANOTHE.RD — Fotógrafo & Filmmaker</title>
+<meta name="description" content="Fotógrafo y filmmaker mexicano especializado en videoclips trap/hip-hop, moda urbana y retratos nocturnos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/global.css">
+<link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo font-monumental">ANOTHER</div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+  <div class="pre-counter" id="preCounter">000</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MOBILE NAV OVERLAY -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#hero"                onclick="closeMobileNav()">Inicio</a>
+  <a href="#about"               onclick="closeMobileNav()">Nosotros</a>
+  <a href="pages/portfolio.html" onclick="closeMobileNav()">Portafolio</a>
+  <a href="#services"            onclick="closeMobileNav()">Servicios</a>
+  <a href="pages/contact.html"   onclick="closeMobileNav()">Contacto</a>
+  <a href="pages/contact.html"   class="mn-cta" onclick="closeMobileNav()">Nuevo Proyecto</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo font-monumental">ANOTHE<span>.</span>RD</a>
+  <ul class="nav-links">
+    <li><a href="#hero"                data-section="hero">Inicio</a></li>
+    <li><a href="#about"               data-section="about">Nosotros</a></li>
+    <li><a href="pages/portfolio.html">Portafolio</a></li>
+    <li><a href="#services"            data-section="services">Servicios</a></li>
+    <li><a href="pages/contact.html">Contacto</a></li>
+  </ul>
+  <a href="pages/contact.html" class="nav-cta">Nuevo Proyecto</a>
+  <button class="nav-ham" id="navHam" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════
+     HERO
+═════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <!-- Video de fondo — Pexels embed -->
+  <video class="hero-video-bg" autoplay muted loop playsinline
+    poster="./videos/fondo_1.mp4">
+    <source src="../videos/fondo_1.mp4" type="video/mp4">
+    <!-- Fallback online si no hay video local -->
+    <source src="./videos/fondo_1.mp4" type="video/mp4">
+  </video>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Fotógrafo &amp; Filmmaker — México</div>
+      <h1 class="hero-title">
+        <span class="line1 ">FILMMAKER</span>
+        <span class="line2">• 別の次元 •</span>
+        <span class="line3">FOTÓGRAFO</span>
+      </h1>
+      <p class="hero-sub">
+        Artista visual que transforma cine, música y arte experimental en 
+        universos propios. Director visual en @casa.osamenta y @hitrecordsoficial, 
+        su obra rompe narrativas, intensifica atmósferas y sumerge al espectador 
+        en otra dimensión.
+      </p>
+      <div class="hero-actions">
+        <a href="pages/portfolio.html" class="btn-primary">Ver Portafolio</a>
+        <a href="pages/contact.html"   class="btn-ghost">Iniciar Proyecto <span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="hero-profile">
+      <div class="profile-frame">
+        <!-- Coloca tu foto en images/hero-portrait.jpg o usa Pexels como fallback -->
+        <div class="profile-img" style="background-image: linear-gradient(to bottom, transparent 50%, rgba(3,3,5,.8) 100%), url('images/hero-portrait.jpg');"></div>
+        <div class="profile-corner tl"></div>
+        <div class="profile-corner tr"></div>
+        <div class="profile-corner bl"></div>
+        <div class="profile-corner br"></div>
+        <div class="profile-stats">
+          <div><div class="stat-num">150+</div><div class="stat-label">Proyectos</div></div>
+          <div><div class="stat-num">4</div><div class="stat-label">Años</div></div>
+          <div><div class="stat-num">80K</div><div class="stat-label">Seguidores</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span class="scroll-label">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     ABOUT
+═════════════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">// 01</div>
+        <h2 class="section-title">NOSOTR<em>OS</em></h2>
+      </div>
+      <p class="section-desc">Detrás del lente hay una historia que contar.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <div class="about-img-main">
+          <!-- Imagen local: images/about-portrait.jpg | fallback Pexels -->
+          <img src="images/about-portrait.jpg"
+               alt="ANOTHE.RD — Filmmaker // Fotógrafo"
+               loading="lazy">
+          <div class="about-img-label">Filmmaker // Fotógrafo — ANOTHE.RD</div>
+        </div>
+        <div class="about-accent"></div>
+      </div>
+
+      <div class="about-text reveal">
+        <h3>UN OJO PARA LO <span>EXTRAORDINARIO</span></h3>
+        <p>
+          Soy Another, un artista visual que trabaja desde la intersección 
+          del cine, la música y el arte experimental. Dirijo videoclips, 
+          cortometrajes y proyectos audiovisuales que llevan mi esencia en el
+          cine a la música y al entorno visual. Mi visión no es ilustrar sonidos, 
+          sino transformarlos en universos propios. Trabajo con narrativas duras, 
+          atmósferas intensas y un estilo disruptivo que busca impactar. Cada obra 
+          que creo expande los límites de lo visual y sumerge al espectador en otra
+          <h3>dimensión.</h3>
+
+        </p>
+
+        <div class="skills-row">
+          <span class="skill-pill accent">@another.rd</span>
+          <span class="skill-pill accent">@hitrecords</span>
+          <span class="skill-pill accent">@casa.osamenta</span>
+          <span class="skill-pill">Fotografia</span>
+          <span class="skill-pill">AfterMovies</span>
+          <span class="skill-pill">Director Audiovisual</span>
+          <span class="skill-pill">Artista Visual</span>
+          <span class="skill-pill">Cine & Videoclips</span>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="tl-year">2021 —</div>
+            <div class="tl-role">Primer Videoclip Profesional</div>
+            <div class="tl-detail">Producción completa para artista indie local. 200K views en YouTube.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-year">2022 —</div>
+            <div class="tl-role">Colaboraciones con Marcas</div>
+            <div class="tl-detail">Campañas visuales para marcas de streetwear y moda urbana mexicana.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-year">2023 —</div>
+            <div class="tl-role">Expansión a Contenido Digital</div>
+            <div class="tl-detail">Social media content para artistas con más de 500K seguidores en plataformas.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="tl-year">2024 —</div>
+            <div class="tl-role">Dirección de Arte Completa</div>
+            <div class="tl-detail">Proyectos integrales: concepto, fotografía, video, edición y post-producción.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     SERVICES
+═════════════════════════════ -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-num">// 02</div>
+        <h2 class="section-title">SERVICI<em>OS</em></h2>
+      </div>
+      <p class="section-desc">Cada servicio es un proyecto cinematográfico.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="svc-icon">🎬</span>
+        <div class="svc-num">01 —</div>
+        <div class="svc-name font-monumental">VIDEOCLIP</div>
+        <p class="svc-desc">Producción audiovisual completa para artistas musicales. Desde el concepto hasta el corte final con color grading cinematográfico.</p>
+        <ul class="svc-list">
+          <li>Dirección de arte</li>
+          <li>Grabación 4K/6K</li>
+          <li>Edición &amp; color grading</li>
+          <li>Motion graphics</li>
+        </ul>
+        <div class="svc-price">Desde $8,000 MXN <span>/ proyecto</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="svc-icon">📸</span>
+        <div class="svc-num">02 —</div>
+        <div class="svc-name font-monumental">FOTOGRAFÍA</div>
+        <p class="svc-desc">Sesiones fotográficas con dirección artística especializada en moda urbana, retratos de artistas y contenido para redes sociales.</p>
+        <ul class="svc-list">
+          <li>Retrato artístico</li>
+          <li>Fotografía de artistas</li>
+          <li>Sesiones de portada</li>
+          <li>Contenido para redes</li>
+        </ul>
+        <div class="svc-price">Desde $3,500 MXN <span>/ sesión</span></div>
+      </div>
+
+      <div class="service-card reveal">
+        <span class="svc-icon">✦</span>
+        <div class="svc-num">03 —</div>
+        <div class="svc-name font-monumental">VISUALIZER</div>
+        <p class="svc-desc">Contenido visual y motion para acompañar lanzamientos musicales. Lyric videos, visualizers animados y contenido digital.</p>
+        <ul class="svc-list">
+          <li>Visualizer musical</li>
+          <li>Motion graphics</li>
+          <li>Lyric videos</li>
+          <li>Reels &amp; TikTok content</li>
+        </ul>
+        <div class="svc-price">Desde $2,500 MXN <span>/ pieza</span></div>
+      </div>
+    </div>
+
+    <!-- CTA de cierre -->
+    <div style="text-align:center; margin-top: 4rem; padding-bottom: 2rem;">
+      <a href="pages/portfolio.html" class="btn-primary" style="margin-right:1.2rem;">Ver Portafolio Completo</a>
+      <a href="pages/contact.html"   class="btn-ghost">Solicitar Cotización <span class="arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ANOTHE<span>.</span>RD</div>
+  <div class="footer-copy">© 2024 ANOTHE.RD — Todos los derechos reservados</div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/anothe.rd" target="_blank">Instagram</a>
+    <a href="https://youtube.com"             target="_blank">YouTube</a>
+    <a href="https://tiktok.com/@anothe.rd"   target="_blank">TikTok</a>
+    <a href="https://threads.net/@anothe.rd"  target="_blank">Threads</a>
+  </div>
+</footer>
+
+<!-- WhatsApp Bubble -->
+<a class="wa-bubble"
+   href="https://wa.me/522211761398?text=Hola%20ANOTHE.RD%2C%20me%20interesa%20un%20proyecto"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contactar por WhatsApp">
+  <span class="wa-label">¡Hablemos!</span>
+  <span class="wa-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </span>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>

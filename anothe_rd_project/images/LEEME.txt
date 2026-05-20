@@ -1,0 +1,36 @@
+CARPETA IMAGES — ANOTHE.RD
+══════════════════════════
+
+Coloca aquí las imágenes del proyecto.
+
+ESTRUCTURA RECOMENDADA:
+  images/
+  ├── hero-portrait.jpg        ← Foto hero principal (retrato 3:4)
+  ├── about-portrait.jpg       ← Foto sección "Nosotros" (4:5)
+  ├── hero-poster.jpg          ← Poster del video de fondo (16:9, 1260×840)
+  ├── og-image.jpg             ← Open Graph para redes (1200×630)
+  └── portfolio/
+      ├── videoclip-nocturno.jpg
+      ├── street-soul.jpg
+      ├── neon-face.jpg
+      ├── reel-01.jpg           ← Vertical 9:16
+      ├── bts-making-of.jpg
+      ├── covershot.jpg
+      ├── urban-layer.jpg
+      ├── cemento.jpg
+      ├── reel-02.jpg           ← Vertical 9:16
+      └── crew-shot.jpg
+
+FORMATOS ACEPTADOS:
+  .jpg / .jpeg  (recomendado para fotos)
+  .png          (para logos o fondos con transparencia)
+  .webp         (mejor compresión, compatible con Chrome/Firefox/Safari)
+
+TAMAÑO RECOMENDADO:
+  - Fotos del portafolio: máximo 800KB por imagen
+  - Usar formato WebP cuando sea posible para mejor rendimiento
+  - Resolución: al menos 1200px de ancho para desktop
+
+FALLBACK:
+  Mientras no tengas tus imágenes, el sitio usa Pexels como fallback.
+  Para reemplazarlas, edita el atributo src="" en el HTML correspondiente.

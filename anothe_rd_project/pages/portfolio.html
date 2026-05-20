@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — ANOTHE.RD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/global.css">
+<style>
+
+/* ── PAGE HERO ─────────────────────────────────────── */
+.page-hero {
+  height: 56vh; min-height: 400px;
+  position: relative;
+  display: flex; align-items: flex-end;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 60% 50%, rgba(138,3,3,.18) 0%, transparent 65%),
+    linear-gradient(160deg, #030305 0%, #0d0005 100%);
+}
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(138,3,3,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138,3,3,.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 30% 60%, black 20%, transparent 70%);
+}
+.page-hero-content {
+  position: relative; z-index: 2;
+  max-width: 1440px; margin: 0 auto; width: 100%;
+  padding: 0 3rem 3.5rem;
+}
+.page-eyebrow {
+  font-family: var(--font-mono);
+  font-size: .58rem; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--cyan); margin-bottom: .9rem;
+  display: flex; align-items: center; gap: .9rem;
+  opacity: 0; animation: fadeUp .6s .2s ease forwards;
+}
+.page-eyebrow::before {
+  content: ''; display: block; width: 28px; height: 1px;
+  background: var(--cyan); box-shadow: 0 0 10px var(--cyan);
+}
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: .88;
+  opacity: 0; animation: fadeUp .7s .4s ease forwards;
+}
+.page-title .t-white { color: var(--white); display: block; }
+.page-title .t-red   {
+  display: block; color: var(--red-bright);
+  text-shadow: 0 0 40px rgba(196,4,4,.4), 0 0 80px rgba(196,4,4,.15);
+}
+
+/* ── SECCIÓN COMÚN ─────────────────────────────────── */
+.pf-section {
+  padding: 5rem 0 0;
+  position: relative;
+}
+.pf-section + .pf-section { border-top: 1px solid var(--border); }
+.pf-inner {
+  max-width: 1440px; margin: 0 auto; padding: 0 3rem;
+}
+.pf-head {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  opacity: 0; transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.pf-head.visible { opacity: 1; transform: translateY(0); }
+.pf-num {
+  font-family: var(--font-mono);
+  font-size: .58rem; letter-spacing: .3em; color: var(--red-bright);
+  text-transform: uppercase; margin-bottom: .4rem;
+}
+.pf-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  line-height: .9; letter-spacing: .02em; color: var(--white);
+}
+.pf-title em {
+  font-style: normal; color: transparent;
+  -webkit-text-stroke: 1px rgba(240,240,248,.2);
+}
+.pf-desc {
+  font-family: var(--font-mono);
+  font-size: .58rem; letter-spacing: .15em; color: var(--grey);
+  text-transform: uppercase; text-align: right; line-height: 1.8;
+}
+
+/* ══════════════════════════════════════════════════
+   BLOQUES DE VIDEO — cada imagen del cliente
+   es el bloque completo: se muestra como imagen
+   clickeable que abre el reproductor de video
+══════════════════════════════════════════════════ */
+.vc-blocks { display: flex; flex-direction: column; gap: 3px; padding-bottom: 5rem; }
+
+.vc-block-img {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: var(--card);
+  cursor: none;
+  display: block;
+}
+.vc-block-img img {
+  width: 100%; height: auto;
+  display: block;
+  filter: brightness(.92) saturate(.95);
+  transition: filter .4s ease, transform .5s ease;
+}
+.vc-block-img:hover img {
+  filter: brightness(1) saturate(1);
+  transform: scale(1.008);
+}
+.vc-block-img {
+  height: 400px;
+  max-height: 80vh;
+  width: 80%;
+  display: block;       /* convierte la imagen en bloque */
+  margin: 0 auto;       /* centra horizontalmente */
+}
+
+/* Overlay al hover — instrucción discreta */
+.vc-block-img .vc-hover-hint {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .3s;
+  pointer-events: none;
+  background: rgba(3,3,5,.12);
+}
+.vc-block-img:hover .vc-hover-hint { opacity: 1; }
+.vc-hint-inner {
+  display: flex; flex-direction: column; align-items: center; gap: .7rem;
+}
+.vc-hint-play {
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 2px solid rgba(240,240,248,.7);
+  background: rgba(3,3,5,.5);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 24px var(--cyan-glow);
+  border-color: var(--cyan);
+}
+.vc-hint-play::after {
+  content: '';
+  border-top: 10px solid transparent; border-bottom: 10px solid transparent;
+  border-left: 17px solid var(--cyan); margin-left: 4px;
+}
+.vc-hint-label {
+  font-family: var(--font-mono); font-size: .55rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(240,240,248,.7);
+  background: rgba(3,3,5,.65); padding: .3rem .8rem;
+}
+
+/* ══════════════════════════════════════════════════
+   SECCIÓN REELS
+══════════════════════════════════════════════════ */
+.reels-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-bottom: 0;
+}
+.reel-card {
+  position: relative; aspect-ratio: 9/16;
+  overflow: hidden; background: var(--card); cursor: none;
+}
+.reel-card .r-bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(.8) brightness(.7);
+  transition: transform .6s ease, filter .4s;
+}
+.reel-card:hover .r-bg { transform: scale(1.06); filter: saturate(1) brightness(.85); }
+.reel-card::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 65%;
+  background: linear-gradient(to top, rgba(3,3,5,.98) 0%, transparent 100%);
+  z-index: 2; pointer-events: none;
+}
+.r-play {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+  z-index: 3; width: 50px; height: 50px; border-radius: 50%;
+  border: 2px solid rgba(240,240,248,.5);
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(3,3,5,.3);
+  transition: border-color .2s, box-shadow .2s, transform .25s;
+}
+.r-play::after {
+  content: '';
+  border-top: 9px solid transparent; border-bottom: 9px solid transparent;
+  border-left: 15px solid rgba(240,240,248,.85); margin-left: 3px;
+}
+.reel-card:hover .r-play {
+  border-color: var(--cyan); box-shadow: 0 0 22px var(--cyan-glow);
+  transform: translate(-50%, -60%) scale(1.1);
+}
+.reel-card:hover .r-play::after { border-left-color: var(--cyan); }
+.r-badge {
+  position: absolute; top: .75rem; left: .75rem; z-index: 4;
+  font-family: var(--font-mono); font-size: .46rem; letter-spacing: .18em;
+  text-transform: uppercase; padding: .2rem .55rem;
+  clip-path: polygon(4px 0%,100% 0%,calc(100% - 4px) 100%,0% 100%);
+}
+.r-badge.ig { background: rgba(196,4,4,.9); color: #fff; }
+.r-badge.tt { background: #000; color: #fff; border: 1px solid rgba(255,255,255,.15); }
+.r-vtag {
+  position: absolute; top: .75rem; right: .75rem; z-index: 4;
+  writing-mode: vertical-lr; font-family: var(--font-mono);
+  font-size: .42rem; letter-spacing: .3em; color: rgba(240,240,248,.2);
+}
+.r-info {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 4;
+  padding: .8rem 1rem 1rem;
+}
+.r-platform {
+  font-family: var(--font-mono); font-size: .46rem; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--red-bright); margin-bottom: .2rem;
+}
+.r-title {
+  font-family: var(--font-display); font-size: 1.05rem;
+  letter-spacing: .04em; color: var(--white); line-height: 1; margin-bottom: .25rem;
+}
+.r-cap {
+  font-family: var(--font-mono); font-size: .46rem;
+  color: rgba(240,240,248,.45); line-height: 1.4; margin-bottom: .45rem;
+}
+.r-stats { display: flex; gap: .8rem; }
+.r-stats span { font-family: var(--font-mono); font-size: .46rem; color: rgba(240,240,248,.35); }
+
+/* ══════════════════════════════════════════════════
+   SOCIAL PANEL
+══════════════════════════════════════════════════ */
+.social-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3px; margin-top: 3px; padding-bottom: 5rem;
+}
+.sp-card {
+  position: relative; overflow: hidden; background: #0d0d0d;
+  border: 1px solid rgba(255,255,255,.06);
+  display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: border-color .3s;
+}
+.sp-card:hover { border-color: rgba(255,255,255,.12); }
+.sp-card.ig::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+}
+.sp-card.tt::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg,#010101 0%,#ff0050 50%,#00f2ea 100%);
+}
+.sp-top { display: flex; align-items: center; gap: .9rem; padding: 1.3rem 1.3rem .9rem; }
+.sp-av {
+  width: 54px; height: 54px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; position: relative;
+}
+.sp-av-inner {
+  width: 100%; height: 100%; border-radius: 50%; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 1.2rem; color: var(--white);
+}
+.sp-card.ig .sp-av::after {
+  content: ''; position: absolute; inset: -2px; border-radius: 50%;
+  background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); z-index: -1;
+}
+.sp-card.ig .sp-av-inner { background: linear-gradient(135deg,#1a0a10,#0a1018); border: 2px solid #0d0d0d; }
+.sp-card.tt .sp-av-inner { background: linear-gradient(135deg,#010101,#1a0008); border: 2px solid rgba(255,0,80,.3); }
+.sp-av-inner img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.sp-info { flex: 1; min-width: 0; }
+.sp-name    { font-family: var(--font-display); font-size: 1rem; letter-spacing: .04em; color: var(--white); line-height: 1; }
+.sp-subname { font-family: var(--font-mono); font-size: .52rem; letter-spacing: .08em; color: var(--grey); margin-top: .18rem; }
+.sp-plat    { flex-shrink: 0; font-family: var(--font-mono); font-size: .48rem; letter-spacing: .1em; text-transform: uppercase; padding: .2rem .5rem; border: 1px solid rgba(255,255,255,.1); color: rgba(240,240,248,.45); }
+.sp-stats {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,.05);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+.sp-stat { flex: 1; padding: .7rem .3rem; text-align: center; border-right: 1px solid rgba(255,255,255,.05); }
+.sp-stat:last-child { border-right: none; }
+.sp-stat-n { font-family: var(--font-display); font-size: 1.1rem; color: var(--white); line-height: 1; }
+.sp-stat-l { font-family: var(--font-mono); font-size: .4rem; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-top: .12rem; }
+.sp-bio    { font-family: var(--font-body); font-size: .76rem; color: rgba(240,240,248,.5); line-height: 1.65; padding: .9rem 1.3rem; border-bottom: 1px solid rgba(255,255,255,.04); flex-grow: 1; }
+.sp-btn    { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: 1rem 1.3rem 1.3rem; padding: .7rem 1rem; border-radius: 4px; font-family: var(--font-mono); font-size: .6rem; letter-spacing: .14em; text-transform: uppercase; color: var(--white); text-decoration: none; font-weight: 700; transition: opacity .2s, transform .15s; }
+.sp-btn:hover { opacity: .85; transform: translateY(-1px); }
+.sp-card.ig .sp-btn { background: linear-gradient(90deg,#e6683c,#dc2743,#bc1888); }
+.sp-card.tt .sp-btn { background: #000; border: 1px solid rgba(255,255,255,.15); }
+
+/* ══════════════════════════════════════════════════
+   GALERÍA — imagen moodboard completa
+══════════════════════════════════════════════════ */
+.gallery-wrap { padding-bottom: 5rem; }
+.gallery-moodboard {
+  position: relative; width: 100%; overflow: hidden;
+}
+.gallery-moodboard img {
+  width: 100%; height: auto; display: block;
+  filter: brightness(.9) saturate(.92);
+  transition: filter .5s ease;
+}
+.gallery-moodboard:hover img { filter: brightness(.97) saturate(1); }
+
+/* ══════════════════════════════════════════════════
+   VIDEO LIGHTBOX
+══════════════════════════════════════════════════ */
+#videoModal {
+  display: none; position: fixed; inset: 0; z-index: 99998;
+  background: rgba(3,3,5,.96); backdrop-filter: blur(20px);
+  align-items: center; justify-content: center; flex-direction: column;
+  cursor: default !important;
+}
+#videoModal * { cursor: default !important; }
+#videoModal button, #videoModal .modal-progress { cursor: pointer !important; }
+#videoModal.open { display: flex; animation: fadeIn .2s ease; }
+
+.modal-inner { position: relative; }
+.modal-inner.vertical   { width: min(92vw, 390px); }
+.modal-inner.horizontal { width: min(92vw, 860px); }
+
+.modal-video-wrap {
+  position: relative; width: 100%;
+  border: 1px solid rgba(255,255,255,.1); overflow: hidden; background: #000;
+}
+.modal-inner.vertical   .modal-video-wrap { aspect-ratio: 9/16; max-height: 82vh; }
+.modal-inner.horizontal .modal-video-wrap { aspect-ratio: 16/9; }
+.modal-video-wrap video { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+.m-corner { position: absolute; width: 14px; height: 14px; z-index: 2; pointer-events: none; }
+.m-corner.tl { top:6px;left:6px;   border-top:1.5px solid var(--red-bright);border-left:1.5px solid var(--red-bright); }
+.m-corner.tr { top:6px;right:6px;  border-top:1.5px solid var(--red-bright);border-right:1.5px solid var(--red-bright); }
+.m-corner.bl { bottom:6px;left:6px;border-bottom:1.5px solid var(--cyan);border-left:1.5px solid var(--cyan); }
+.m-corner.br { bottom:6px;right:6px;border-bottom:1.5px solid var(--cyan);border-right:1.5px solid var(--cyan); }
+
+.modal-close {
+  position: absolute; top: -48px; right: 0;
+  background: rgba(196,4,4,.18); border: 1px solid var(--red-bright);
+  color: var(--white); font-family: var(--font-mono); font-size: .62rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  padding: .5rem 1rem; cursor: pointer !important;
+  transition: background .2s, box-shadow .2s;
+  display: flex; align-items: center; gap: .55rem;
+  clip-path: polygon(6px 0%,100% 0%,calc(100% - 6px) 100%,0% 100%);
+}
+.modal-close:hover { background: var(--red-bright); box-shadow: 0 0 16px var(--red-glow); }
+
+.modal-info {
+  padding: .8rem 1rem; background: var(--card);
+  border: 1px solid rgba(255,255,255,.06); border-top: none;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.modal-title { font-family: var(--font-display); font-size: 1.1rem; letter-spacing: .05em; color: var(--white); }
+.modal-meta  { font-family: var(--font-mono); font-size: .52rem; letter-spacing: .12em; color: var(--grey); text-transform: uppercase; margin-top: .12rem; }
+.modal-controls { display: flex; gap: .45rem; }
+.modal-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  color: var(--white); display: flex; align-items: center; justify-content: center;
+  font-size: .75rem; cursor: pointer !important;
+  transition: background .2s, border-color .2s;
+}
+.modal-btn:hover { background: rgba(138,3,3,.6); border-color: var(--red-bright); }
+.modal-progress {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 4px; background: rgba(255,255,255,.06); z-index: 3; cursor: pointer !important;
+}
+.modal-progress-bar { height: 100%; background: linear-gradient(90deg,var(--red-bright),var(--cyan)); width: 0%; pointer-events: none; transition: width .1s linear; }
+.modal-spinner { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; z-index: 5; background: rgba(0,0,0,.5); }
+.modal-spinner.show { display: flex; }
+.spinner-ring { width: 38px; height: 38px; border-radius: 50%; border: 2px solid rgba(255,255,255,.1); border-top-color: var(--cyan); animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.modal-error { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,0,.85); z-index: 6; gap: .7rem; text-align: center; padding: 2rem; }
+.modal-error.show { display: flex; }
+.modal-error-icon { font-size: 1.8rem; }
+.modal-error-txt  { font-family: var(--font-mono); font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: var(--grey-light); line-height: 1.7; }
+.modal-error-hint { font-family: var(--font-mono); font-size: .52rem; color: var(--grey); line-height: 1.6; }
+
+/* ── RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 860px) {
+  .pf-inner         { padding: 0 1.5rem; }
+  .page-hero-content{ padding: 0 1.5rem 2.5rem; }
+  .reels-grid       { grid-template-columns: 1fr 1fr; }
+  .social-row       { grid-template-columns: 1fr; }
+  .pf-head          { flex-direction: column; align-items: flex-start; gap: .8rem; }
+  .pf-desc          { text-align: left; }
+}
+@media (max-width: 480px) {
+  .reels-grid { grid-template-columns: 1fr; }
+}
+/* ══════════════════════════════════════════════════
+   GALERÍA COLLAGE
+══════════════════════════════════════════════════ */
+
+/* Fondo con el tono rojizo oscuro del sitio */
+.collage-wrapper {
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 40%, rgba(100,2,2,.55) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(80,2,2,.3) 0%, transparent 55%),
+    linear-gradient(160deg, #0d0103 0%, #060005 50%, #030305 100%);
+  padding: 3rem;
+  margin-top: 0;
+}
+
+/* Grid de 12 columnas, filas de 160px */
+.collage-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: 160px;
+  gap: 6px;
+  max-width: 1440px; margin: 0 auto;
+}
+
+/* ── Tamaños de celdas ── */
+
+/* Landscape pequeño: 3 cols × 2 rows */
+.ci-land-sm { grid-column: span 3; grid-row: span 2; }
+
+/* Portrait mediano: 2 cols × 3 rows */
+.ci-port-md { grid-column: span 2; grid-row: span 3; }
+
+/* Landscape mediano: 3 cols × 2 rows */
+.ci-land-md { grid-column: span 3; grid-row: span 2; }
+
+/* Portrait grande: 2 cols × 4 rows */
+.ci-port-lg { grid-column: span 2; grid-row: span 4; }
+
+/* Portrait pequeño: 2 cols × 2 rows */
+.ci-port-sm { grid-column: span 2; grid-row: span 2; }
+
+/* Bloque central branding: 4 cols × 3 rows */
+.ci-brand-center {
+  grid-column: span 4; grid-row: span 3;
+  background: rgba(3,3,5,.9);
+  border: 1px solid rgba(196,4,4,.2);
+  display: flex; align-items: center; justify-content: center;
+  padding: 2rem 2.2rem;
+  position: relative; overflow: hidden;
+}
+.ci-brand-center::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(138,3,3,.12), transparent 70%);
+}
+.ci-brand-center::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+}
+
+.col-brand-inner { position: relative; z-index: 1; text-align: center; }
+
+/* Tipografía gótica/metal para el título */
+.col-brand-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+  letter-spacing: .12em;
+  color: var(--white);
+  text-shadow:
+    0 0 30px rgba(196,4,4,.5),
+    0 0 60px rgba(196,4,4,.2);
+  margin-bottom: .5rem;
+  line-height: 1;
+  /* Efecto de borde doble para look "metal" */
+  -webkit-text-stroke: .5px rgba(196,4,4,.6);
+}
+
+.col-brand-sub {
+  font-family: var(--font-mono);
+  font-size: .48rem; letter-spacing: .25em;
+  text-transform: uppercase; color: var(--grey);
+  margin-bottom: 1.2rem;
+}
+
+.col-brand-desc {
+  font-family: var(--font-body);
+  font-size: .78rem; line-height: 1.7;
+  color: rgba(240,240,248,.5);
+}
+.col-brand-desc strong {
+  color: var(--red-bright);
+  font-weight: 500;
+}
+
+/* ── Cada imagen del collage ── */
+.col-item {
+  position: relative; overflow: hidden;
+  background: rgba(10,2,2,.8);
+}
+/* Las celdas sin imagen (brand) no tienen img */
+.col-item:not(.ci-brand-center) img {
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  filter: saturate(.82) brightness(.75);
+  transition: transform .55s ease, filter .4s;
+}
+.col-item:not(.ci-brand-center):hover img {
+  transform: scale(1.06);
+  filter: saturate(1.05) brightness(.9);
+}
+
+/* Cuando la imagen no carga: placeholder oscuro con ícono */
+.col-item:not(.ci-brand-center) img[src=""] ,
+.col-item:not(.ci-brand-center) img:not([src]) {
+  display: none;
+}
+.col-item:not(.ci-brand-center)::after {
+  content: '📷';
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; opacity: .12;
+  pointer-events: none;
+}
+/* Ocultar el placeholder cuando la imagen cargó */
+.col-item:not(.ci-brand-center):has(img[src$=".jpg"])::after,
+.col-item:not(.ci-brand-center):has(img[src$=".jpeg"])::after,
+.col-item:not(.ci-brand-center):has(img[src$=".png"])::after,
+.col-item:not(.ci-brand-center):has(img[src$=".webp"])::after { opacity: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .collage-grid { grid-template-columns: repeat(8,1fr); grid-auto-rows: 140px; }
+  .ci-land-sm   { grid-column: span 4; grid-row: span 2; }
+  .ci-port-md   { grid-column: span 2; grid-row: span 3; }
+  .ci-land-md   { grid-column: span 4; grid-row: span 2; }
+  .ci-port-lg   { grid-column: span 2; grid-row: span 3; }
+  .ci-port-sm   { grid-column: span 2; grid-row: span 2; }
+  .ci-brand-center { grid-column: span 4; grid-row: span 3; }
+}
+@media (max-width: 640px) {
+  .collage-wrapper { padding: 1.5rem; }
+  .collage-grid { grid-template-columns: repeat(4,1fr); grid-auto-rows: 120px; gap: 4px; }
+  .ci-land-sm   { grid-column: span 2; grid-row: span 2; }
+  .ci-port-md   { grid-column: span 2; grid-row: span 2; }
+  .ci-land-md   { grid-column: span 2; grid-row: span 2; }
+  .ci-port-lg   { grid-column: span 2; grid-row: span 2; }
+  .ci-port-sm   { grid-column: span 2; grid-row: span 2; }
+  .ci-brand-center { grid-column: span 4; grid-row: span 3; padding: 1.5rem; }
+  .col-brand-title { font-size: 2rem; }
+  .col-brand-desc  { font-size: .72rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="pre-logo font-monumental">ANOTHER</div>
+  <div class="pre-bar-wrap"><div class="pre-bar"></div></div>
+  <div class="pre-counter" id="preCounter">000</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="../index.html"          onclick="closeMobileNav()">Inicio</a>
+  <a href="../index.html#about"    onclick="closeMobileNav()">Nosotros</a>
+  <a href="portfolio.html"         onclick="closeMobileNav()">Portafolio</a>
+  <a href="../index.html#services" onclick="closeMobileNav()">Servicios</a>
+  <a href="contact.html"           onclick="closeMobileNav()">Contacto</a>
+  <a href="contact.html" class="mn-cta" onclick="closeMobileNav()">Nuevo Proyecto</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="../index.html" class="nav-logo font-monumental">ANOTHE<span>.</span>RD</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Inicio</a></li>
+    <li><a href="../index.html#about">Nosotros</a></li>
+    <li><a href="portfolio.html" class="active">Portafolio</a></li>
+    <li><a href="../index.html#services">Servicios</a></li>
+    <li><a href="contact.html">Contacto</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Nuevo Proyecto</a>
+  <button class="nav-ham" id="navHam" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-grid-bg"></div>
+  <div class="page-hero-content">
+    <div class="page-eyebrow">Selección 2022 — 2024</div>
+    <h1 class="page-title">
+      <span class="t-white">MI</span>
+      <span class="t-red">PORTAFOLIO</span>
+    </h1>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     01 — REELS
+════════════════════════════════════════════ 
+<section class="pf-section" id="s-reels">
+  <div class="pf-inner">
+    <div class="pf-head reveal">
+      <div>
+        <div class="pf-num">// 01</div>
+        <h2 class="pf-title ">REELS <em>&amp; SHORTS</em></h2>
+      </div>
+      <p class="pf-desc">Instagram · TikTok<br>Visita mis redes para mas</p>
+    </div>
+
+    <div class="reels-grid">
+      <div class="reel-card" data-type="video"
+           data-video="../videos/reel_1.mp4" data-orient="vertical"
+           data-title="NOCHE ETERNA BTS" data-meta="Instagram Reel · 2024">
+        <video class="r-bg" muted playsinline preload="metadata" src="../videos/reel_1.mp4#t=0.5"></video>
+        <div class="r-play"></div>
+        <span class="r-badge ig">● REEL</span>
+        <span class="r-vtag">9:16</span>
+        <div class="r-info">
+          <div class="r-platform">Instagram · @anothe.rd</div>
+          <div class="r-title">Otra canción</div>
+          <div class="r-cap">Mi recomendación perrona musical semanal 🔴</div>
+          <div class="r-stats"><span>♥ 12.4K</span><span>💬 284</span><span>➤ 1.2K</span></div>
+        </div>
+      </div>
+
+      <div class="reel-card" data-type="video"
+           data-video="../videos/reel_2.mp4" data-orient="vertical"
+           data-title="CEMENTO" data-meta="TikTok · 2023">
+        <video class="r-bg" muted playsinline preload="metadata" src="../videos/reel_2.mp4#t=0.5"></video>
+        <div class="r-play"></div>
+        <span class="r-badge tt">◈ TIKTOK</span>
+        <span class="r-vtag">9:16</span>
+        <div class="r-info">
+          <div class="r-platform">TikTok · @anothe.rd</div>
+          <div class="r-title">Another Song</div>
+          <div class="r-cap">Mi recomendación pitera musical semanal. 🎵 #music</div>
+          <div class="r-stats"><span>♥ 8.7K</span><span>💬 312</span><span>↗ 2.1K</span></div>
+        </div>
+      </div>
+
+      <div class="reel-card" data-type="video"
+           data-video="../videos/reel_3.mp4" data-orient="vertical"
+           data-title="URBAN LAYER" data-meta="Instagram Reel · 2024">
+        <video class="r-bg" muted playsinline preload="metadata" src="../videos/reel_3.mp4#t=0.5"></video>
+        <div class="r-play"></div>
+        <span class="r-badge ig">● REEL</span>
+        <span class="r-vtag">9:16</span>
+        <div class="r-info">
+          <div class="r-platform">Instagram · @anothe.rd</div>
+          <div class="r-title">hit.records.visual</div>
+          <div class="r-cap">¿Quieres un AFTERMOVIE asi de CABRON?🔥</div>
+          <div class="r-stats"><span>♥ 5.3K</span><span>💬 91</span><span>➤ 670</span></div>
+        </div>
+      </div>
+
+      <div class="reel-card" data-type="video"
+           data-video="../videos/reel_4.mp4" data-orient="vertical"
+           data-title="REEL 4" data-meta="TikTok · 2024">
+        <video class="r-bg" muted playsinline preload="metadata" src="../videos/reel_4.mp4#t=0.5"></video>
+        <div class="r-play"></div>
+        <span class="r-badge tt">◈ TIKTOK</span>
+        <span class="r-vtag">9:16</span>
+        <div class="r-info">
+          <div class="r-platform">TikTok · @anothe.rd</div>
+          <div class="r-title">Otra canción</div>
+          <div class="r-cap">Mi recomendación pitera musical semanal.🩸🫡</div>
+          <div class="r-stats"><span>♥ —</span><span>💬 —</span></div>
+        </div>
+      </div>
+    </div>
+
+     Perfiles sociales 
+    <div class="social-row">
+      <a class="sp-card ig" href="https://instagram.com/anothe.rd" target="_blank" rel="noopener">
+        <div class="sp-top">
+          <div class="sp-av">
+            <div class="sp-av-inner">
+              <img src="../images/hero-portrait.jpg" alt=""> 
+              A
+            </div>
+          </div>
+          <div class="sp-info">
+            <div class="sp-name">anothe.rd</div>
+            <div class="sp-subname">Another.d</div>
+          </div>
+          <span class="sp-plat">IG</span>
+        </div>
+        <div class="sp-stats">
+          <div class="sp-stat"><div class="sp-stat-n">21</div><div class="sp-stat-l">Publicaciones</div></div>
+          <div class="sp-stat"><div class="sp-stat-n">1,074</div><div class="sp-stat-l">Seguidores</div></div>
+          <div class="sp-stat"><div class="sp-stat-n">2,046</div><div class="sp-stat-l">Seguidos</div></div>
+        </div>
+        <div class="sp-bio">Filmmaker // Fotógrafo 🍓 · • 別の次元 •<br>Dir. audiovisual: @casa.osamenta · @hitrecordsoficial</div>
+        <a class="sp-btn" href="https://instagram.com/anothe.rd" target="_blank" rel="noopener">📷 &nbsp;Seguir en Instagram</a>
+      </a>
+
+      <a class="sp-card tt" href="https://www.tiktok.com/@anothe.r.d?lang=es-419" target="_blank" rel="noopener">
+        <div class="sp-top">
+          <div class="sp-av">
+            <div class="sp-av-inner">
+              <img src="../images/Logo_tiktok.jpeg" alt=""> 
+              A
+            </div>
+          </div>
+          <div class="sp-info">
+            <div class="sp-name">Anothe.r.d</div>
+            <div class="sp-subname">otro.r.d</div>
+          </div>
+          <span class="sp-plat">TT</span>
+        </div>
+        <div class="sp-stats">
+          <div class="sp-stat"><div class="sp-stat-n">519</div><div class="sp-stat-l">Siguiendo</div></div>
+          <div class="sp-stat"><div class="sp-stat-n">175</div><div class="sp-stat-l">Seguidores</div></div>
+          <div class="sp-stat"><div class="sp-stat-n">834</div><div class="sp-stat-l">Me gusta</div></div>
+        </div>
+        <div class="sp-bio">Me ataca la fokin nostalgia 🎬<br>Fotógrafo &amp; Filmmaker · México</div>
+        <a class="sp-btn" href="https://www.tiktok.com/@anothe.r.d?lang=es-419" target="_blank" rel="noopener">▶ &nbsp;Seguir en TikTok</a>
+      </a>
+    </div>
+  </div>
+</section>        -->
+
+<!-- ════════════════════════════════════════════
+     02 — VIDEOCLIPS
+     Cada imagen ya contiene sus 3 thumbnails
+     + panel branding — se muestran tal cual
+════════════════════════════════════════════ -->
+<section class="pf-section" id="s-videos">
+  <div class="pf-inner">
+    <div class="pf-head reveal">
+      <div>
+        <div class="pf-num">// 02</div>
+        <h2 class="pf-title ">VIDEO<em>CLIPS</em></h2>
+      </div>
+      <p class="pf-desc">Dirección · Fotografía<br>@Hit Records</p>
+    </div>
+  </div>
+
+  <div class="vc-blocks">
+
+    <!-- Bloque 1: FLVCKKA EN CORDOBA FULL SET -->
+        <div class="vc-block-img"
+          data-video="../videos/videoclip_1.mp4" data-orient="horizontal"
+          data-title="YAIRLXX — Mamacita / Bellaka / Candy B"
+          data-meta="Dir: ANOTHE.RD · 2023–2024">
+      <img src="../images/Videoclip-1.jpeg" alt="FLVCKKA EN CORDOBA FULL SET">
+      <div class="vc-hover-hint">
+        <div class="vc-hint-inner">
+          <div class="vc-hint-play"></div>
+          <span class="vc-hint-label">Ver videoclips</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque 2: THEVALL3Y — Deseo, Midnight Mint, Escápate -->
+    <div class="vc-block-img"
+         data-video="../videos/videoclip_2.mp4" data-orient="horizontal"
+         data-title="THEVALL3Y — Deseo / Midnight Mint / Escápate"
+         data-meta="Dir: ANOTHE.RD · 2023–2024">
+      <img src="../images/Videoclip-2.jpeg" alt="THEVALL3Y — Deseo, Midnight Mint, Escápate">
+      <div class="vc-hover-hint">
+        <div class="vc-hint-inner">
+          <div class="vc-hint-play"></div>
+          <span class="vc-hint-label">Ver videoclips</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque 3: ÁNGELUS — Guayeteo, Richdaddybabys, Delete -->
+    <div class="vc-block-img"
+         data-video="../videos/videoclip_3.mp4" data-orient="horizontal"
+         data-title="ÁNGELUS — Guayeteo / Richdaddybabys / Delete"
+         data-meta="Dir: ANOTHE.RD · 2023–2024">
+      <img src="../images/Videoclip-3.jpeg" alt="ÁNGELUS — Guayeteo, Richdaddybabys, Delete">
+      <div class="vc-hover-hint">
+        <div class="vc-hint-inner">
+          <div class="vc-hint-play"></div>
+          <span class="vc-hint-label">Ver videoclips</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque 4: Full Sets — Yeyo, Chzter, Flvckka -->
+    <div class="vc-block-img"
+         data-video="../videos/videoclip_4.mp4" data-orient="horizontal"
+         data-title="Full Sets — Yeyo / Chzter / Flvckka Córdoba"
+         data-meta="Foro Sonar · Hit Records · 2024">
+      <img src="../images/Videoclip-4.jpeg" alt="Full Sets — Yeyo, Chzter, Flvckka">
+      <div class="vc-hover-hint">
+        <div class="vc-hint-inner">
+          <div class="vc-hint-play"></div>
+          <span class="vc-hint-label">Ver videoclips</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     03 — GALERÍA DE FOTOS
+     Collage tipo masonry con bloque central
+     de título estilo gótico/metal
+════════════════════════════════════════════ -->
+<section class="pf-section" id="s-gallery">
+  <div class="pf-inner">
+    <div class="pf-head reveal">
+      <div>
+        <div class="pf-num">// 03</div>
+        <h2 class="pf-title">GALERÍA <em>FOTOS</em></h2>
+      </div>
+      <p class="pf-desc">Retratos · Moda<br>Artistas</p>
+    </div>
+  </div>
+
+  <!-- Fondo rojizo oscuro contenedor del collage -->
+  <div class="collage-wrapper">
+
+    <!--
+      ════════════════════════════════════════
+      LAYOUT DEL COLLAGE — CSS Grid 12 cols
+      Cada .col-item ocupa un número de cols
+      y rows diferente para el efecto masonry
+
+      Para añadir tus fotos: cambia el src
+      de cada <img> por ../images/tu-foto.jpg
+      ════════════════════════════════════════
+    -->
+    <div class="collage-grid">
+
+      <!-- FILA 1 -->
+      <div class="col-item ci-land-sm"><!-- landscape pequeño -->
+        <img src="../images/foto_1.jpg" alt="Foto 01">
+      </div>
+      <div class="col-item ci-port-md"><!-- portrait mediano -->
+        <img src="../images/foto_3.jpg" alt="Foto 02">
+      </div>
+
+      <!-- BLOQUE CENTRAL — título + descripción -->
+      <div class="col-item ci-brand-center">
+        <div class="col-brand-inner">
+          <div class="col-brand-title font-monumental">FOTOGRAFÍA</div>
+          <div class="col-brand-sub">Artista Visual &nbsp;|&nbsp; Director Audiovisual &nbsp;|&nbsp; Cine &amp; Videoclips</div>
+          <p class="col-brand-desc">
+            Mi fotografía es cine detenido en un solo cuadro.
+            Construyo imágenes con carácter, tensión y atmósferas
+            profundas, donde la música, el entorno y la emoción
+            dialogan. <strong>No busco belleza cómoda</strong>: busco impacto y
+            una experiencia visual que se sienta en otra dimensión.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-item ci-port-md">
+        <img src="../images/foto_4.jpg" alt="Foto 03">
+      </div>
+      <div class="col-item ci-land-sm">
+        <img src="../images/foto_5.jpg" alt="Foto 04">
+      </div>
+
+      <!-- FILA 2 -->
+      <div class="col-item ci-port-lg"><!-- portrait grande -->
+        <img src="../images/foto_8.jpg" alt="Foto 05">
+      </div>
+      <div class="col-item ci-land-md"><!-- landscape mediano -->
+        <img src="../images/foto_7.jpg" alt="Foto 06">
+      </div>
+      <div class="col-item ci-land-md">
+        <img src="../images/foto_6.jpg" alt="Foto 07">
+      </div>
+      <div class="col-item ci-port-lg">
+        <img src="../images/foto_9.jpg" alt="Foto 08">
+      </div>
+
+      <!-- FILA 3 — fotos extra opcionales -->
+      <div class="col-item ci-land-sm">
+        <img src="../images/foto_10.jpg" alt="Foto 09">
+      </div>
+      <div class="col-item ci-port-sm"><!-- portrait pequeño -->
+        <img src="../images/foto_11.jpg" alt="Foto 10">
+      </div>
+      <div class="col-item ci-port-sm">
+        <img src="../images/foto_12.jpg" alt="Foto 11">
+      </div>
+
+    </div><!-- /collage-grid -->
+  </div><!-- /collage-wrapper -->
+</section>
+
+<!-- CTA -->
+<div style="text-align:center; padding:4rem 3rem; background:var(--black);">
+  <a href="contact.html" class="btn-primary">Iniciar un Proyecto</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ANOTHE<span>.</span>RD</div>
+  <div class="footer-copy">© 2024 ANOTHE.RD — Todos los derechos reservados</div>
+  <div class="footer-socials">
+    <a href="https://instagram.com/anothe.rd" target="_blank">Instagram</a>
+    <a href="https://youtube.com"             target="_blank">YouTube</a>
+    <a href="https://tiktok.com/@anothe.rd"   target="_blank">TikTok</a>
+  </div>
+</footer>
+
+<!-- WhatsApp -->
+<a class="wa-bubble"
+   href="https://wa.me/522211761398?text=Hola%20ANOTHE.RD%2C%20me%20interesa%20un%20proyecto"
+   target="_blank" rel="noopener" aria-label="WhatsApp">
+  <span class="wa-label">¡Hablemos!</span>
+  <span class="wa-btn">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </span>
+</a>
+
+<!-- VIDEO LIGHTBOX -->
+<div id="videoModal" role="dialog" aria-modal="true">
+  <div class="modal-inner" id="modalInner">
+    <button class="modal-close" id="modalClose">
+      <span style="font-size:1rem;font-weight:700;">✕</span> Cerrar
+    </button>
+    <div class="modal-video-wrap" id="modalVideoWrap">
+      <div class="m-corner tl"></div><div class="m-corner tr"></div>
+      <div class="m-corner bl"></div><div class="m-corner br"></div>
+      <video id="modalVideo" playsinline preload="metadata"></video>
+      <div class="modal-spinner" id="modalSpinner"><div class="spinner-ring"></div></div>
+      <div class="modal-error" id="modalError">
+        <div class="modal-error-icon">📁</div>
+        <div class="modal-error-txt">Video no encontrado</div>
+        <div class="modal-error-hint">Coloca el archivo en la carpeta <strong>videos/</strong></div>
+      </div>
+      <div class="modal-progress" id="modalProgress">
+        <div class="modal-progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+    <div class="modal-info">
+      <div>
+        <div class="modal-title" id="modalTitle">—</div>
+        <div class="modal-meta"  id="modalMeta">—</div>
+      </div>
+      <div class="modal-controls">
+        <button class="modal-btn" id="muteBtn">🔊</button>
+        <button class="modal-btn" id="fsBtn">⛶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+(function () {
+  const modal    = document.getElementById('videoModal');
+  const inner    = document.getElementById('modalInner');
+  const vid      = document.getElementById('modalVideo');
+  const bar      = document.getElementById('progressBar');
+  const titleEl  = document.getElementById('modalTitle');
+  const metaEl   = document.getElementById('modalMeta');
+  const spinner  = document.getElementById('modalSpinner');
+  const errEl    = document.getElementById('modalError');
+  const closeBtn = document.getElementById('modalClose');
+  const muteBtn  = document.getElementById('muteBtn');
+  const fsBtn    = document.getElementById('fsBtn');
+  const progEl   = document.getElementById('modalProgress');
+
+  function open(src, orient, title, meta, poster) {
+    inner.className = 'modal-inner ' + (orient === 'vertical' ? 'vertical' : 'horizontal');
+    titleEl.textContent = title || '—';
+    metaEl.textContent  = meta  || '—';
+    spinner.classList.add('show');
+    errEl.classList.remove('show');
+    bar.style.width = '0%';
+    if (poster) vid.poster = poster; else vid.removeAttribute('poster');
+    vid.src = src; vid.load();
+    vid.play().catch(() => {});
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    vid.pause(); vid.src = '';
+    vid.removeAttribute('poster');
+    bar.style.width = '0%';
+    spinner.classList.remove('show');
+    errEl.classList.remove('show');
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  vid.addEventListener('canplay',  () => spinner.classList.remove('show'));
+  vid.addEventListener('playing',  () => spinner.classList.remove('show'));
+  vid.addEventListener('error',    () => { spinner.classList.remove('show'); errEl.classList.add('show'); });
+  vid.addEventListener('timeupdate', () => {
+    if (vid.duration) bar.style.width = (vid.currentTime / vid.duration * 100) + '%';
+  });
+  progEl.addEventListener('click', e => {
+    const r = progEl.getBoundingClientRect();
+    if (vid.duration) vid.currentTime = ((e.clientX - r.left) / r.width) * vid.duration;
+  });
+  muteBtn.addEventListener('click', () => { vid.muted = !vid.muted; muteBtn.textContent = vid.muted ? '🔇' : '🔊'; });
+  fsBtn.addEventListener('click', () => {
+    const w = document.getElementById('modalVideoWrap');
+    (w.requestFullscreen || w.webkitRequestFullscreen || function(){}).call(w);
+  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e => { if (e.target === modal) close(); });
+  document.addEventListener('keydown', e => {
+    if (!modal.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === ' ') { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+  });
+
+  /* Bind reel-cards */
+  document.querySelectorAll('.reel-card[data-video]').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      open(el.dataset.video, el.dataset.orient || 'vertical', el.dataset.title, el.dataset.meta, '');
+    });
+  });
+
+  /* Bind bloques de video (las imágenes del cliente) */
+  document.querySelectorAll('.vc-block-img[data-video]').forEach(el => {
+    el.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      const img = el.querySelector('img');
+      open(el.dataset.video, 'horizontal', el.dataset.title, el.dataset.meta, img ? img.src : '');
+    });
+  });
+
+  /* Reveal */
+  const heads = document.querySelectorAll('.pf-head');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  heads.forEach(h => obs.observe(h));
+})();
+</script>
+</body>
+</html>
